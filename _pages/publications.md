@@ -11,7 +11,7 @@ author_profile: true
 1) [*Published ‑ 2026*] J. Hirschman, E. Abedi, M. Wang, H. Zhang, **A. Borthakur**, J. Baker, A. L. Bertozzi, R. Lemons, and S. Carbajo, *Deep learning‑assisted modeling for $\chi^{(2)}$ nonlinear optics*, **Advanced Photonics, 8(3), 036004 (2026)**, [[link]](https://doi.org/10.1117/1.AP.8.3.036004)
 
 
-2) [*Published ‑ 2026*] S. Carbajo, **A. Borthakur**, et al., *Structured light at the extreme: harnessing spatiotemporal control for high‑field laser–matter interactions*, **Advanced Photonics, 8(4), 044003 (2026)**, [[link]](https://doi.org/10.1117/1.AP.8.4.044003)
+2) [*Published ‑ 2026*] S. Carbajo, **A. Borthakur**, et al., *Structured light at the extreme: harnessing spatiotemporal control for high‑field laser-matter interactions*, **Advanced Photonics, 8(4), 044003 (2026)**, [[link]](https://doi.org/10.1117/1.AP.8.4.044003)
 
 
 3) [*In review*] **A. Borthakur**, J. Hirschman, and S. Carbajo, *Generative AI for Real‑Time Ultrafast Pulse Characterization from Sparse Measurements*, **Advanced Photonics Nexus**, [[preprint]](https://arxiv.org/pdf/2511.08764)
