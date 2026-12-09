@@ -27,7 +27,7 @@ Check out this cool [image processing app](https://abhimanyu911-plages-identific
 
 <br>
 
-I have been published at premier research venues such as [**NeurIPS**](https://nips.cc/), [**Advanced Photonics**](https://www.spiedigitallibrary.org/journals/advanced-photonics) and [**MNRAS**](https://academic.oup.com/mnras). Check out my [CV](https://abhimanyu911.github.io/files/Abhimanyu_CV_Dec26.pdf) for a detailed list of my experiences and publications !
+I have been published at premier research venues such as [**NeurIPS**](https://nips.cc/), [**Advanced Photonics**](https://www.spiedigitallibrary.org/journals/advanced-photonics) and [**MNRAS**](https://academic.oup.com/mnras). Check out my [CV](https://abhimanyu911.github.io/files/Abhimanyu_CV_Dec26.pdf) for a detailed list of my experiences and publications, and my [UCLA transcript](https://abhimanyu911.github.io/files/Abhimanyu_UCLA_Transcript.pdf) for my coursework !
 
 I am always looking for internships in the field of Machine Learning and Computer Vision.
 

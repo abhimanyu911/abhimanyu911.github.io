@@ -18,6 +18,9 @@ main:
   - title: "CV"
     # url: /cv/
     url: /files/Abhimanyu_CV_Dec26.pdf
+
+  - title: "Transcript"
+    url: /files/Abhimanyu_UCLA_Transcript.pdf
     
     
   - title: "Open Source Contributions"
