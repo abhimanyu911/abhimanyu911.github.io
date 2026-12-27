@@ -643,7 +643,7 @@
     modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
     setMode('one');
 
-    var scratchA = {}, scratchB = {}, I = new Float64Array(N), ph = new Float64Array(N);
+    var scratchA = {}, scratchB = {}, I = new Float64Array(N), ph = new Float64Array(N), keep = new Uint8Array(N);
 
     function draw() {
       var i, f, ctx, W, H, x, y;
@@ -676,7 +676,19 @@
       var wrapPhase = st.mode === 'two'
         ? function (q) { q = ((q + Math.PI) % TAU + TAU) % TAU - Math.PI; return q; }
         : function (q) { return q; };
-      for (i = 0; i < N; i++) if (I[i] > 0.03 * peak && Math.abs(wrapPhase(ph[i] - ph0)) > phMax) phMax = Math.abs(wrapPhase(ph[i] - ph0));
+      /* phase blanking: the phase is shown only where the pulse carries real intensity.
+         Samples below 10% of the peak are blanked. Of the lobes that remain, one pulse keeps
+         only its main lobe, and two sub-pulses keep each lobe that reaches 30% of the peak. */
+      var thr = 0.1 * peak, a0, b0, lobeMax, q;
+      for (i = 0; i < N; i++) keep[i] = 0;
+      for (i = 0; i < N; i++) {
+        if (I[i] <= thr) continue;
+        a0 = i; lobeMax = 0;
+        while (i < N && I[i] > thr) { if (I[i] > lobeMax) lobeMax = I[i]; i++; }
+        b0 = i;
+        if (st.mode === 'two' ? lobeMax >= 0.3 * peak : (ip >= a0 && ip < b0)) for (q = a0; q < b0; q++) keep[q] = 1;
+      }
+      for (i = 0; i < N; i++) if (keep[i] && Math.abs(wrapPhase(ph[i] - ph0)) > phMax) phMax = Math.abs(wrapPhase(ph[i] - ph0));
       phMax = Math.max(phMax, Math.PI);
       ctx.beginPath(); ctx.moveTo(x0, yB);
       for (x = 0; x <= pw; x++) {
@@ -690,8 +702,7 @@
       /* phase, drawn only where there is light */
       for (x = 0; x <= pw; x++) {
         tfs = -R + 2 * R * x / pw; fi = tfs / dt + N / 2; i0 = Math.floor(fi); fr = fi - i0;
-        v = lerp(I[i0], I[i0 + 1], fr) / peak;
-        if (v > 0.03) ptsP.push(x0 + x, top + (yB - top) * (0.5 - 0.44 * wrapPhase(lerp(ph[i0], ph[i0 + 1], fr) - ph0) / phMax));
+        if (keep[i0] && keep[i0 + 1]) ptsP.push(x0 + x, top + (yB - top) * (0.5 - 0.44 * wrapPhase(lerp(ph[i0], ph[i0 + 1], fr) - ph0) / phMax));
         else if (ptsP.length) { glowLine(ctx, ptsP, rgba(COL.bone, 0.9), 1.2, 0); ptsP = []; }
       }
       if (ptsP.length) glowLine(ctx, ptsP, rgba(COL.bone, 0.9), 1.2, 0);
