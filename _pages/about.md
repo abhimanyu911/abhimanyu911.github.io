@@ -15,15 +15,9 @@ I am Abhimanyu Borthakur and I am deeply passionate about applying Machine Learn
 
 Previously, I have explored the applications of Machine Learning towards Astrophysics and Astronomy. My ability, lies not only in delivering cutting-edge and tangible research outcomes but to make those outcomes useful through the means of ML deployment.
 
-Check out this [AWS app](https://github.com/abhimanyu911/bcu-classification) I made for categorising supermassive blackhole systems, based on their properties, with the help of a novel lightweight neural network:
-
-
-![](./aws_bcu_app.gif)
-
-
-Check out this cool [image processing app](https://abhimanyu911-plages-identification-app-yfyqbq.streamlit.app/), with a GCP storage backend, that I made for identifying solar plages :
-
-![](./demo.gif)
+{::nomarkdown}
+{% include research-lab.html %}
+{:/nomarkdown}
 
 <br>
 

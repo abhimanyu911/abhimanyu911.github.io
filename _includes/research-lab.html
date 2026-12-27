@@ -1,0 +1,142 @@
+<link rel="stylesheet" href="{{ '/assets/css/research-lab.css' | relative_url }}">
+<section class="rlab" id="rlab" aria-label="Interactive demonstrations of my research">
+<header class="rlab-head">
+<h2>A laser system, computed live</h2>
+<p>Every figure below is integrated in your browser from the physics I work on: dispersion, amplification, three-wave mixing and self-referenced pulse measurement. Nothing is a recording, and the controls change the simulation itself.</p>
+<ul class="rlab-key" aria-label="Colour key">
+<li class="k-blood">light at the fundamental frequency, and the truth</li>
+<li class="k-uv">upconverted light, and what a model believes beforehand</li>
+<li class="k-ichor">what a model or an optimizer produces</li>
+<li class="k-bone">targets, phase and measurements</li>
+</ul>
+</header>
+<article class="rlab-panel rlab-cascade">
+<div class="rlab-text">
+<h3>The cascade</h3>
+<p>A high-power laser is a cascade of physical processes. A seed pulse is stretched by dispersion, amplified, recompressed and converted to a new frequency in a nonlinear crystal. My thesis re-interprets such cascades as autoregressive directed acyclic graphs and expedites them with Transformers and generative AI, grounded in provable error bounds, to bridge the gap between simulation and experiment.</p>
+</div>
+<ol class="rlab-chain" style="--p:0">
+<li><button type="button">Seed</button></li>
+<li><button type="button">Stretcher</button></li>
+<li><button type="button">Amplifier</button></li>
+<li><button type="button">Compressor</button></li>
+<li><button type="button"><span>χ<sup>(2)</sup> crystal</span></button></li>
+</ol>
+<canvas class="rlab-canvas rlab-canvas-hero" role="img" aria-label="Live simulation: the intensity of the pulse in time and its spectrum with spectral phase, as the pulse passes through each stage of the chain"></canvas>
+<dl class="rlab-read">
+<div><dt>Duration</dt><dd data-out="dur">200 fs</dd></div>
+<div><dt>Bandwidth</dt><dd data-out="bw">2.21 THz</dd></div>
+<div><dt>Time-bandwidth</dt><dd data-out="tbp">0.44</dd></div>
+<div><dt>Peak power, × seed</dt><dd data-out="peak">1.00×</dd></div>
+<div><dt>Energy, × seed</dt><dd data-out="energy">1.00×</dd></div>
+</dl>
+<div class="rlab-controls">
+<label class="rlab-ctl"><span>Stretcher dispersion</span><input type="range" data-p="gdd" min="40000" max="260000" step="2000" value="180000"><output></output></label>
+<label class="rlab-ctl"><span>Gain bandwidth</span><input type="range" data-p="gbw" min="1.5" max="8" step="0.05" value="5"><output></output></label>
+<label class="rlab-ctl"><span>Compressor residual dispersion</span><input type="range" data-p="res" min="-20000" max="20000" step="100" value="0"><output></output></label>
+<label class="rlab-ctl"><span>Residual third-order dispersion</span><input type="range" data-p="tod" min="-12000000" max="12000000" step="100000" value="0"><output></output></label>
+</div>
+<div class="rlab-actions">
+<button type="button" class="rlab-btn" data-act="play" aria-pressed="true">Pause</button>
+<button type="button" class="rlab-btn rlab-btn-main" data-act="design">Design to a target pulse</button>
+<p class="rlab-status" role="status" aria-live="polite"></p>
+</div>
+<div class="rlab-text">
+<p>Design to a target fixes the shape of the output pulse and asks for the settings that produce it. In this figure the proposal is a perturbed guess, and plain gradient descent through the simulator refines three settings. In my work, generative models propose the settings of every component and differentiable simulation refines them, which attains 91% of 150 held-out targets with 3.5× fewer simulator runs than stage-by-stage design.</p>
+<p class="rlab-note">The chain is scaled down for display: a 200 fs Gaussian seed, a Gaussian gain spectrum with 30 dB of gain, and second-harmonic generation in the thin-crystal limit without depletion.</p>
+</div>
+</article>
+<article class="rlab-panel rlab-frog" data-mode-now="one">
+<div class="rlab-text">
+<h3>A pulse measured by itself</h3>
+<p>An ultrafast pulse is shorter than the response of any detector, so it is gated by a delayed copy of itself in a nonlinear crystal and a spectrometer records the result at each delay. The full trace is that measurement, computed from the pulse you set. Beside it is the same trace at the resolution an instrument may return in the ultraviolet. My <a href="https://arxiv.org/pdf/2511.08764">diffusion model</a> retrieves pulses from such sparse spectrograms with up to 48× lower error than CNN and sequence-model baselines, at 0.052 s per sample.</p>
+</div>
+<div class="rlab-seg" role="group" aria-label="Pulse under test">
+<button type="button" data-mode="one" aria-pressed="true">One chirped pulse</button>
+<button type="button" data-mode="two" aria-pressed="false">Two sub-pulses</button>
+</div>
+<div class="rlab-frog-grid">
+<canvas class="rlab-canvas" data-c="pulse" role="img" aria-label="Intensity and phase of the pulse in time"></canvas>
+<canvas class="rlab-canvas" data-c="full" role="img" aria-label="Full second-harmonic FROG trace: frequency against delay"></canvas>
+<canvas class="rlab-canvas" data-c="sparse" role="img" aria-label="The same trace at reduced instrument resolution"></canvas>
+</div>
+<div class="rlab-controls">
+<label class="rlab-ctl rlab-only-one"><span>Chirp (second-order dispersion)</span><input type="range" data-p="gdd" min="-7000" max="7000" step="100" value="3600"><output></output></label>
+<label class="rlab-ctl rlab-only-one"><span>Third-order dispersion</span><input type="range" data-p="tod" min="-1500000" max="1500000" step="20000" value="500000"><output></output></label>
+<label class="rlab-ctl rlab-only-two"><span>Separation of the sub-pulses</span><input type="range" data-p="sep" min="120" max="700" step="10" value="520"><output></output></label>
+<label class="rlab-ctl rlab-only-two"><span>Relative phase</span><input type="range" data-p="phi" min="0" max="6.2832" step="0.01" value="2.2"><output></output></label>
+<label class="rlab-ctl"><span>Instrument resolution</span><input type="range" data-p="pool" min="0" max="6" step="1" value="3"><output></output></label>
+</div>
+<div class="rlab-only-two">
+<canvas class="rlab-canvas rlab-canvas-amb" data-c="amb" role="img" aria-label="Trace error against candidate relative phase between the two sub-pulses"></canvas>
+<dl class="rlab-read">
+<div><dt>Trace error at the set phase + π</dt><dd data-out="amb">0</dd></div>
+</dl>
+<div class="rlab-text">
+<p>Once the two sub-pulses are well separated, the trace is identical for relative phases φ and φ + π, so the measurement cannot tell them apart. Bring the sub-pulses together and the second minimum lifts. An <a href="https://spie.org/photonics-west/presentation/Agentic-inverse-design-for-quantifying-FROG-ambiguities-in-chi-2/14474-79">LLM agentic discovery loop</a> with simulator access quantified this ambiguity and recovered a novel scaling law, accepted at SPIE Photonics West 2027.</p>
+</div>
+</div>
+</article>
+<article class="rlab-panel rlab-mix">
+<div class="rlab-text">
+<h3>Three waves in a crystal</h3>
+<p>Frequency conversion couples three waves through the χ<sup>(2)</sup> response of a crystal. Photons at ω₁ and ω₂ merge into ω₃ = ω₁ + ω₂, and the phase mismatch Δk decides whether energy keeps flowing forward or returns. The two Manley-Rowe invariants printed below are conserved by the physics, and the integration holds them at every step.</p>
+</div>
+<canvas class="rlab-canvas rlab-canvas-mix" data-c="mix" role="img" aria-label="Three coupled waves inside the crystal and their photon flux along its length"></canvas>
+<dl class="rlab-read">
+<div><dt>Conversion to ω₃</dt><dd data-out="eff">0%</dd></div>
+<div><dt>|a₁|² + |a₃|²</dt><dd data-out="m1">1.000000</dd></div>
+<div><dt>|a₂|² + |a₃|²</dt><dd data-out="m2">0.640000</dd></div>
+</dl>
+<div class="rlab-controls">
+<label class="rlab-ctl"><span>Phase mismatch, Δk · L</span><input type="range" data-p="dk" min="-14" max="14" step="0.1" value="0"><output></output></label>
+<label class="rlab-ctl"><span>Drive (coupling × length × amplitude)</span><input type="range" data-p="g" min="0.3" max="3.2" step="0.01" value="1.6"><output></output></label>
+</div>
+<div class="rlab-race">
+<div class="rlab-text">
+<p>A split-step simulator integrates equations of this kind slice by slice through every crystal. <a href="https://github.com/abhimanyu911/photon">PHOTON</a> (Physics-Informed Optical Tokenization) is a Transformer surrogate whose representation of electromagnetic waves is derived directly from the nonlinear response function, so that carrier bookkeeping and phase conservation hold by construction.</p>
+</div>
+<div class="rlab-bars" role="img" aria-label="Parameter count: 143.5 million for a published LSTM surrogate, 0.95 million for PHOTON">
+<div class="rlab-bar"><span>Published LSTM surrogate</span><i style="--w:100%"></i><b>143.5M parameters</b></div>
+<div class="rlab-bar is-photon"><span>PHOTON</span><i style="--w:0.66%"></i><b>0.95M parameters, 409× lower error</b></div>
+</div>
+<div class="rlab-lanes">
+<div class="rlab-lane-labels">
+<p class="is-photon">PHOTON, 0.59 ms per pulse: <b data-out="nphoton">0</b></p>
+<p class="is-sim">GPU split-step simulation, 7.3× slower: <b data-out="nsim">0</b></p>
+</div>
+<canvas class="rlab-canvas rlab-canvas-race" data-c="race" role="img" aria-label="Pulses simulated since this figure came into view, at the measured rates of PHOTON and of the GPU split-step simulation"></canvas>
+<p class="rlab-note">Pulses simulated since this figure came into view, at the measured rates. The markers are slowed 70 times for the eye. PHOTON also outperforms a published multimodal network by 16× in spectral error and generalizes to out-of-distribution chirp, intensity, temperature and pulse energy.</p>
+</div>
+</div>
+</article>
+<article class="rlab-panel rlab-kalman">
+<div class="rlab-text">
+<h3>Adapt without retraining</h3>
+<p>A pretrained generative model meets an instrument it was never trained on. Instead of retraining, a Bayesian (Kalman) update corrects the estimate of the frozen model with what the new instrument measures. The figure shows that update in two dimensions with a linear instrument: each measurement constrains one direction, and each new measurement scheme constrains another.</p>
+</div>
+<div class="rlab-kalman-grid">
+<canvas class="rlab-canvas rlab-canvas-kal" data-c="kal" role="img" aria-label="Prior of the frozen model, the measurement band of the instrument, and the posterior after the Kalman update"></canvas>
+<div class="rlab-side">
+<div class="rlab-controls rlab-controls-stack">
+<label class="rlab-ctl"><span>Direction the instrument measures</span><input type="range" data-p="theta" min="0" max="179" step="1" value="35"><output></output></label>
+<label class="rlab-ctl"><span>Instrument noise, σ</span><input type="range" data-p="sigma" min="0.08" max="0.9" step="0.01" value="0.25"><output></output></label>
+</div>
+<div class="rlab-actions">
+<button type="button" class="rlab-btn rlab-btn-main" data-act="apply">Apply this measurement</button>
+<button type="button" class="rlab-btn" data-act="reset">Reset</button>
+</div>
+<dl class="rlab-read rlab-read-stack">
+<div><dt>Distance to the true pulse, before</dt><dd data-out="eprior">0</dd></div>
+<div><dt>Distance to the true pulse, after</dt><dd data-out="epost">0</dd></div>
+<div><dt>Measurements applied</dt><dd data-out="nupd">0</dd></div>
+</dl>
+</div>
+</div>
+<div class="rlab-text">
+<p>With a generalized form of this update, which I derived and which acts through the physics-based forward model of each instrument, a frozen flow-matching model adapted to 12 measurement schemes beyond its training distribution, with neither retraining nor new training data, and reduced error by 79% relative to the best classical retrieval algorithm on 3000 held-out pulses. The <a href="https://github.com/Quantum-Light-Matter-Cooperative-QLMC/copra-flow">code and weights</a> and the <a href="https://github.com/Quantum-Light-Matter-Cooperative-QLMC/copra-flow/blob/main/docs/flow_adaptation.md">method guide</a> are released.</p>
+</div>
+</article>
+<noscript><p class="rlab-noscript">These figures are simulations that run in the browser, so they need JavaScript.</p></noscript>
+</section>
+<script src="{{ '/assets/js/research-lab.js' | relative_url }}" defer></script>

@@ -1,0 +1,175 @@
+/* Research lab on the homepage. Self-contained: everything is scoped under .rlab */
+
+@font-face { font-family: "Grenze Gotisch"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/rlab/grenze-gotisch-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Grenze Gotisch"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/rlab/grenze-gotisch-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/rlab/chakra-petch-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/rlab/chakra-petch-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/rlab/chakra-petch-latin-600-normal.woff2") format("woff2"); }
+
+.rlab {
+  --ink: #08060d;
+  --nave: #110b1a;
+  --rib: #3a2a52;
+  --bone: #ece4d2;
+  --ash: #a69db5;
+  --blood: #ff2a4f;
+  --uv: #a56bff;
+  --ichor: #29f0d6;
+  --display: "Grenze Gotisch", "UnifrakturCook", "Old English Text MT", Georgia, serif;
+  --text: "Chakra Petch", "Avenir Next", "Segoe UI", sans-serif;
+
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  margin: 2.4em 0;
+  padding: clamp(16px, 3.2vw, 36px);
+  color: var(--bone);
+  font-family: var(--text);
+  font-size: 15.5px;
+  line-height: 1.62;
+  text-align: left;
+  background:
+    radial-gradient(120% 46% at 50% -6%, rgba(165, 107, 255, 0.2), transparent 62%),
+    radial-gradient(70% 30% at 100% 100%, rgba(255, 42, 79, 0.1), transparent 65%),
+    var(--ink);
+  border: 1px solid var(--rib);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+}
+.rlab *, .rlab *::before, .rlab *::after { box-sizing: border-box; }
+
+/* neutralise the page theme inside the lab */
+.rlab h2, .rlab h3 { margin: 0 0 0.3em; padding: 0; border: 0; font-family: var(--display); font-weight: 700; line-height: 1.08; color: var(--bone); letter-spacing: 0.005em; }
+.rlab p { margin: 0 0 0.85em; font-size: 1em; color: var(--bone); }
+.rlab ol, .rlab ul, .rlab dl { margin: 0; padding: 0; list-style: none; }
+.rlab li, .rlab dt, .rlab dd { margin: 0; padding: 0; font-size: 1em; }
+.rlab sup { font-size: 0.68em; line-height: 0; }
+.rlab canvas { display: block; width: 100%; max-width: none; margin: 0; }
+.rlab label { display: block; margin: 0; font-size: 1em; font-weight: 400; color: inherit; cursor: default; }
+.rlab button { margin: 0; font-family: var(--text); font-size: 0.95em; line-height: 1.2; border-radius: 0; cursor: pointer; -webkit-appearance: none; appearance: none; box-shadow: none; text-transform: none; letter-spacing: 0; }
+.rlab a, .rlab a:visited { color: var(--bone); text-decoration: underline; text-decoration-color: var(--blood); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.rlab a:hover, .rlab a:focus { color: var(--ichor); text-decoration-color: var(--ichor); }
+.rlab :focus-visible { outline: 2px solid var(--ichor); outline-offset: 3px; }
+
+/* head */
+.rlab-head { max-width: 46em; margin-bottom: 1.4em; }
+.rlab .rlab-head h2 { font-size: clamp(2.1rem, 6.2cqw, 3.5rem); text-shadow: 0 0 26px rgba(255, 42, 79, 0.45); margin-bottom: 0.25em; }
+.rlab-key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 0.9em; font-size: 0.86em; color: var(--ash); }
+.rlab .rlab-key li { position: relative; padding-left: 18px; color: var(--ash); }
+.rlab-key li::before { content: ""; position: absolute; left: 2px; top: 0.52em; width: 8px; height: 8px; transform: rotate(45deg); background: currentColor; }
+.rlab-key .k-blood::before { background: var(--blood); box-shadow: 0 0 8px var(--blood); }
+.rlab-key .k-uv::before { background: var(--uv); box-shadow: 0 0 8px var(--uv); }
+.rlab-key .k-ichor::before { background: var(--ichor); box-shadow: 0 0 8px var(--ichor); }
+.rlab-key .k-bone::before { background: var(--bone); }
+
+/* panels: a blind arcade of lancet arches marks where each one begins */
+.rlab-panel { position: relative; padding: 46px 0 8px; margin-top: 26px; }
+.rlab-panel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='26'%3E%3Cpath d='M2 26V19.3A20 20 0 0 1 12 2a20 20 0 0 1 10 17.3V26' fill='none' stroke='%234b3668' stroke-width='1'/%3E%3C/svg%3E") repeat-x left bottom;
+  border-bottom: 1px solid var(--rib);
+}
+.rlab .rlab-panel h3 { font-size: clamp(1.7rem, 4.2cqw, 2.3rem); }
+.rlab-text { max-width: 46em; }
+.rlab .rlab-note { font-size: 0.86em; color: var(--ash); }
+.rlab-noscript { color: var(--ash); }
+
+/* canvases */
+.rlab-canvas { background: rgba(17, 11, 26, 0.55); }
+.rlab-canvas-hero { height: 500px; margin: 6px 0 4px; }
+.rlab-canvas-amb { height: 190px; margin-top: 14px; }
+.rlab-canvas-mix { height: 400px; margin: 10px 0 4px; }
+.rlab-canvas-race { height: 76px; background: none; }
+.rlab-canvas-kal { height: 360px; }
+.rlab-frog-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 12px; margin: 14px 0; }
+.rlab-frog-grid canvas { height: 270px; }
+
+/* the chain of stages */
+.rlab-chain { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin: 20px 0 12px; }
+.rlab .rlab-chain::before, .rlab .rlab-chain::after { content: ""; position: absolute; top: 8px; left: 10%; height: 2px; }
+.rlab .rlab-chain::before { width: 80%; background: var(--rib); }
+.rlab .rlab-chain::after { width: calc(var(--p, 0) * 80%); background: linear-gradient(90deg, rgba(255, 42, 79, 0.25), var(--blood)); box-shadow: 0 0 12px var(--blood); }
+.rlab .rlab-chain li { position: relative; z-index: 1; text-align: center; }
+.rlab .rlab-chain button { display: inline-flex; flex-direction: column; align-items: center; gap: 9px; padding: 0 4px 4px; background: none; border: 0; color: var(--ash); font-size: 0.92em; }
+.rlab .rlab-chain button::before { content: ""; width: 14px; height: 14px; margin-top: 1px; transform: rotate(45deg); background: var(--ink); border: 1.5px solid var(--rib); transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.rlab .rlab-chain button.is-done::before { background: #7a1230; border-color: #b01a42; }
+.rlab .rlab-chain button.is-active { color: var(--bone); }
+.rlab .rlab-chain button.is-active::before { background: var(--blood); border-color: var(--bone); box-shadow: 0 0 16px var(--blood); }
+.rlab .rlab-chain button:hover { color: var(--bone); }
+.rlab .rlab-chain button:hover::before { border-color: var(--ichor); }
+
+/* readouts */
+.rlab-read { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px 20px; margin: 16px 0 18px; }
+.rlab .rlab-read dt { font-size: 0.82em; font-weight: 400; color: var(--ash); line-height: 1.3; }
+.rlab .rlab-read dd { font-size: 1.22em; font-weight: 600; color: var(--bone); font-variant-numeric: tabular-nums; line-height: 1.35; }
+.rlab-read-stack { grid-template-columns: 1fr; }
+
+/* sliders */
+.rlab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 30px; margin: 14px 0 18px; }
+.rlab-controls-stack { grid-template-columns: 1fr; }
+.rlab .rlab-ctl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; }
+.rlab .rlab-ctl span { font-size: 0.9em; color: var(--ash); }
+.rlab .rlab-ctl output { grid-row: 1; grid-column: 2; font-size: 0.9em; font-weight: 500; color: var(--bone); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rlab .rlab-ctl input[type="range"] { grid-column: 1 / -1; width: 100%; height: 22px; margin: 0; padding: 0; background: transparent; border: 0; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.rlab input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--blood), var(--rib)); }
+.rlab input[type="range"]::-moz-range-track { height: 2px; background: linear-gradient(90deg, var(--blood), var(--rib)); }
+.rlab input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; background: var(--ink); border: 2px solid var(--bone); border-radius: 0; transform: rotate(45deg); box-shadow: 0 0 10px rgba(255, 42, 79, 0.7); }
+.rlab input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; background: var(--ink); border: 2px solid var(--bone); border-radius: 0; transform: rotate(45deg); box-shadow: 0 0 10px rgba(255, 42, 79, 0.7); }
+.rlab input[type="range"]:focus-visible { outline: none; }
+.rlab input[type="range"]:focus-visible::-webkit-slider-thumb { border-color: var(--ichor); box-shadow: 0 0 14px var(--ichor); }
+.rlab input[type="range"]:focus-visible::-moz-range-thumb { border-color: var(--ichor); box-shadow: 0 0 14px var(--ichor); }
+
+/* buttons */
+.rlab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 6px 0 16px; }
+.rlab .rlab-btn { padding: 0.6em 1.15em; color: var(--bone); background: rgba(236, 228, 210, 0.03); border: 1px solid var(--rib); border-left: 3px solid var(--ash); font-weight: 500; transition: border-color 0.15s, background-color 0.15s; }
+.rlab .rlab-btn:hover { border-color: var(--ichor); background: rgba(41, 240, 214, 0.08); color: var(--bone); }
+.rlab .rlab-btn-main { border-color: #7a1230; border-left-color: var(--blood); background: rgba(255, 42, 79, 0.12); }
+.rlab .rlab-status { flex: 1 1 260px; margin: 0; min-height: 1.6em; font-size: 0.92em; color: var(--ichor); }
+
+/* one pulse or two */
+.rlab-seg { display: inline-flex; margin: 4px 0 2px; }
+.rlab .rlab-seg button { padding: 0.5em 1.1em; color: var(--ash); background: transparent; border: 1px solid var(--rib); font-weight: 500; }
+.rlab .rlab-seg button + button { border-left: 0; }
+.rlab .rlab-seg button[aria-pressed="true"] { color: var(--bone); background: rgba(255, 42, 79, 0.16); border-color: var(--blood); box-shadow: inset 0 -2px 0 var(--blood); }
+.rlab .rlab-seg button:hover { color: var(--bone); }
+.rlab-frog[data-mode-now="one"] .rlab-only-two { display: none; }
+.rlab-frog[data-mode-now="two"] .rlab-only-one { display: none; }
+
+/* PHOTON against its baselines */
+.rlab-race { margin-top: 22px; padding-top: 20px; border-top: 1px dashed var(--rib); }
+.rlab-bars { display: grid; gap: 12px; margin: 12px 0 20px; }
+.rlab-bar { display: grid; grid-template-columns: minmax(130px, 210px) 1fr; align-items: center; gap: 2px 14px; }
+.rlab-bar span { font-size: 0.9em; color: var(--ash); }
+.rlab-bar i { display: block; width: var(--w); min-width: 3px; height: 10px; background: linear-gradient(90deg, #7a1230, var(--blood)); }
+.rlab-bar b { grid-column: 2; font-size: 0.9em; font-weight: 600; color: var(--bone); font-variant-numeric: tabular-nums; }
+.rlab-bar.is-photon span { color: var(--ichor); }
+.rlab-bar.is-photon i { background: var(--ichor); box-shadow: 0 0 12px var(--ichor); }
+.rlab-lane-labels { display: grid; grid-template-columns: 1fr; gap: 0; }
+.rlab .rlab-lane-labels p { margin: 0; font-size: 0.9em; color: var(--ash); }
+.rlab .rlab-lane-labels b { font-size: 1.2em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rlab .rlab-lane-labels .is-photon b { color: var(--ichor); }
+.rlab .rlab-lane-labels .is-sim b { color: var(--blood); }
+
+/* Kalman */
+.rlab-kalman-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, 1fr); gap: 22px; align-items: start; margin: 12px 0 16px; }
+.rlab-side .rlab-controls { margin-top: 0; }
+
+/* narrow containers */
+@container (max-width: 600px) {
+  .rlab-frog-grid { grid-template-columns: 1fr 1fr; }
+  .rlab-frog-grid canvas[data-c="pulse"] { grid-column: 1 / -1; height: 220px; }
+  .rlab-frog-grid canvas { height: 230px; }
+  .rlab-kalman-grid { grid-template-columns: 1fr; }
+  .rlab-canvas-hero { height: 440px; }
+  .rlab-canvas-kal { height: 300px; }
+  .rlab-bar { grid-template-columns: 1fr; }
+  .rlab-bar b { grid-column: 1; }
+}
+@container (max-width: 440px) {
+  .rlab .rlab-chain button { font-size: 0.74em; }
+  .rlab-frog-grid canvas { height: 190px; }
+  .rlab-canvas-mix { height: 360px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rlab * { transition: none !important; }
+}
