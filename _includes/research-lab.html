@@ -9,8 +9,15 @@
 <li class="k-ichor">what a model or an optimizer produces</li>
 <li class="k-bone">targets, phase and measurements</li>
 </ul>
+<nav class="rlab-index" aria-label="Projects in this section">
+<a href="#lab-cascade" class="a-blood">Digital twins and inverse design</a>
+<a href="#lab-frog" class="a-bone">Ultrafast pulse characterization</a>
+<a href="#lab-photon" class="a-uv">PHOTON</a>
+<a href="#lab-adapt" class="a-ichor">Retraining-free adaptation</a>
+</nav>
 </header>
-<article class="rlab-panel rlab-cascade">
+<article class="rlab-panel rlab-cascade a-blood" id="lab-cascade">
+<header class="rlab-plate"><p class="rlab-plate-name">Digital twins and inverse design of laser systems</p><p class="rlab-plate-meta">Manuscript in preparation</p></header>
 <div class="rlab-text">
 <h3>The cascade</h3>
 <p>A high-power laser is a cascade of physical processes. A seed pulse is stretched by dispersion, amplified, recompressed and converted to a new frequency in a nonlinear crystal. My thesis re-interprets such cascades as autoregressive directed acyclic graphs and expedites them with Transformers and generative AI, grounded in provable error bounds, to bridge the gap between simulation and experiment.</p>
@@ -46,7 +53,8 @@
 <p class="rlab-note">The chain is scaled down for display: a 200 fs Gaussian seed, a Gaussian gain spectrum with 30 dB of gain, and second-harmonic generation in the thin-crystal limit without depletion.</p>
 </div>
 </article>
-<article class="rlab-panel rlab-frog" data-mode-now="one">
+<article class="rlab-panel rlab-frog a-bone" id="lab-frog" data-mode-now="one">
+<header class="rlab-plate"><p class="rlab-plate-name">Generative AI for ultrafast pulse characterization</p><p class="rlab-plate-meta">In review, Advanced Photonics Nexus. SPIE Photonics West 2027</p></header>
 <div class="rlab-text">
 <h3>A pulse measured by itself</h3>
 <p>An ultrafast pulse is shorter than the response of any detector, so it is gated by a delayed copy of itself in a nonlinear crystal and a spectrometer records the result at each delay. The full trace is that measurement, computed from the pulse you set. Beside it is the same trace at the resolution an instrument may return in the ultraviolet. My <a href="https://arxiv.org/pdf/2511.08764">diffusion model</a> retrieves pulses from such sparse spectrograms with up to 48× lower error than CNN and sequence-model baselines, at 0.052 s per sample.</p>
@@ -77,7 +85,8 @@
 </div>
 </div>
 </article>
-<article class="rlab-panel rlab-mix">
+<article class="rlab-panel rlab-mix a-uv" id="lab-photon">
+<header class="rlab-plate"><p class="rlab-plate-name">PHOTON: Physics-Informed Optical Tokenization</p><p class="rlab-plate-meta">Submitted to CLEO 2027</p></header>
 <div class="rlab-text">
 <h3>Three waves in a crystal</h3>
 <p>Frequency conversion couples three waves through the χ<sup>(2)</sup> response of a crystal. Photons at ω₁ and ω₂ merge into ω₃ = ω₁ + ω₂, and the phase mismatch Δk decides whether energy keeps flowing forward or returns. The two Manley-Rowe invariants printed below are conserved by the physics, and the integration holds them at every step.</p>
@@ -110,7 +119,8 @@
 </div>
 </div>
 </article>
-<article class="rlab-panel rlab-kalman">
+<article class="rlab-panel rlab-kalman a-ichor" id="lab-adapt">
+<header class="rlab-plate"><p class="rlab-plate-name">Retraining-free adaptation of generative models</p><p class="rlab-plate-meta">Code, weights and method guide released</p></header>
 <div class="rlab-text">
 <h3>Adapt without retraining</h3>
 <p>A pretrained generative model meets an instrument it was never trained on. Instead of retraining, a Bayesian (Kalman) update corrects the estimate of the frozen model with what the new instrument measures. The figure shows that update in two dimensions with a linear instrument: each measurement constrains one direction, and each new measurement scheme constrains another.</p>
