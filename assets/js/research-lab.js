@@ -7,11 +7,13 @@
   if (!root) return;
 
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* drawn on the white page: 'bone' is the ink for targets, phase and measurements */
   var COL = {
-    ink: '#08060d', nave: '#110b1a', rib: '#3a2a52', bone: '#ece4d2', ash: '#a69db5',
-    blood: '#ff2a4f', uv: '#a56bff', ichor: '#29f0d6'
+    rib: '#d3d7da', bone: '#3d4144', ash: '#6b7177',
+    blood: '#d11f4a', blood2: '#8a1230', uv: '#7a4fd6', ichor: '#0e9a8a'
   };
-  var FONT = '"Chakra Petch", "Avenir Next", "Segoe UI", sans-serif';
+  /* figure labels use the page's own typeface */
+  var FONT = (window.getComputedStyle && window.getComputedStyle(root).fontFamily) || 'sans-serif';
   var LN2 = Math.LN2, TAU = Math.PI * 2;
 
   /* ---------- small helpers ---------- */
@@ -103,32 +105,22 @@
     ctx.strokeStyle = color; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, y0); ctx.lineTo(Math.round(x) + 0.5, y1); ctx.stroke();
   }
-  /* corner ticks that frame each plot */
-  function frame(ctx, x, y, w, h) {
-    var t = 7;
-    ctx.strokeStyle = COL.rib; ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x + 0.5, y + t); ctx.lineTo(x + 0.5, y + 0.5); ctx.lineTo(x + t, y + 0.5);
-    ctx.moveTo(x + w - t, y + 0.5); ctx.lineTo(x + w - 0.5, y + 0.5); ctx.lineTo(x + w - 0.5, y + t);
-    ctx.moveTo(x + w - 0.5, y + h - t); ctx.lineTo(x + w - 0.5, y + h - 0.5); ctx.lineTo(x + w - t, y + h - 0.5);
-    ctx.moveTo(x + t, y + h - 0.5); ctx.lineTo(x + 0.5, y + h - 0.5); ctx.lineTo(x + 0.5, y + h - t);
-    ctx.stroke();
-  }
+  /* plots sit directly on the page, without a frame */
+  function frame() {}
   function glowLine(ctx, pts, color, width, glow) {
     if (pts.length < 4) return;
     ctx.save();
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     ctx.strokeStyle = color; ctx.lineWidth = width;
-    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = glow; }
     ctx.beginPath(); ctx.moveTo(pts[0], pts[1]);
     for (var i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]);
     ctx.stroke();
     ctx.restore();
   }
 
-  /* spectrogram colour map: ink, oxblood, crimson, rose, bone */
+  /* spectrogram colour map: white at zero, through rose and crimson to oxblood */
   var LUT = (function () {
-    var stops = [[0, '#08060d'], [0.16, '#2a0a2c'], [0.38, '#8f0f3a'], [0.6, '#ff2a4f'], [0.8, '#ff8fb0'], [1, '#f6efe0']];
+    var stops = [[0, '#ffffff'], [0.14, '#fde4ea'], [0.36, '#f4a0b4'], [0.6, '#dd3059'], [0.82, '#9c1238'], [1, '#470a20']];
     var lut = new Uint8ClampedArray(256 * 3), i, s, t, a, b;
     for (i = 0; i < 256; i++) {
       t = i / 255;
@@ -418,7 +410,7 @@
         if (v > 0.004) {
           dphi = Math.atan2(im[i0 + 1] * re[i0] - re[i0 + 1] * im[i0], re[i0 + 1] * re[i0] + im[i0 + 1] * im[i0]) / dt;
           nu = clamp(dphi / TAU * 1000 / 1.7, -1, 1);
-          ctx.fillStyle = nu < 0 ? mix('#ff2a4f', '#5c0a20', -nu) : mix('#ff2a4f', '#ffd9c8', nu);
+          ctx.fillStyle = nu < 0 ? mix('#d11f4a', '#470a20', -nu) : mix('#d11f4a', '#f7b3c1', nu);
           ctx.globalAlpha = 0.85 * cA;
           ctx.fillRect(x0 + x, y, 1, yT - y);
         }
@@ -826,7 +818,7 @@
       var rows = [
         { fl: f1, col: COL.blood, name: 'ω₁', lam: 26, max: 1 },
         { fl: f3, col: COL.uv, name: 'ω₃', lam: 0, max: 1 },
-        { fl: f2, col: '#c4183c', name: 'ω₂', lam: 34, max: 1 }
+        { fl: f2, col: COL.blood2, name: 'ω₂', lam: 34, max: 1 }
       ], r, rowH = bandH / 3, cy, hw, idx;
       /* crest spacing of the sum wave follows k3 = k1 + k2 + delta k */
       rows[1].lam = TAU / (TAU / 26 + TAU / 34 + st.dk / pw);
@@ -836,7 +828,7 @@
         for (x = 0; x <= pw; x += 2) { idx = Math.round(x / pw * M); hw = 1 + (rowH * 0.36) * Math.sqrt(rows[r].fl[idx]); if (x === 0) ctx.moveTo(x0, cy - hw); else ctx.lineTo(x0 + x, cy - hw); }
         for (x = pw; x >= 0; x -= 2) { idx = Math.round(x / pw * M); hw = 1 + (rowH * 0.36) * Math.sqrt(rows[r].fl[idx]); ctx.lineTo(x0 + x, cy + hw); }
         ctx.closePath();
-        ctx.save(); ctx.shadowColor = rows[r].col; ctx.shadowBlur = 14; ctx.fillStyle = rgba(rows[r].col, 0.5); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.fillStyle = rgba(rows[r].col, 0.5); ctx.fill(); ctx.restore();
         /* wave crests */
         ctx.save(); ctx.beginPath(); ctx.rect(x0, bTop, pw, bandH); ctx.clip();
         ctx.strokeStyle = rgba(COL.bone, 0.55); ctx.lineWidth = 1;
@@ -854,7 +846,7 @@
       hline(ctx, x0, x1, pB, COL.rib); vline(ctx, x0, pTop, pB, COL.rib);
       label(ctx, '1', x0 - 6, pTop + 6, COL.ash, 'right', 10.5); label(ctx, '0', x0 - 6, pB + 4, COL.ash, 'right', 10.5);
       label(ctx, 'entrance', x0, pB + 16, COL.ash, 'left', 10.5); label(ctx, 'exit', x1, pB + 16, COL.ash, 'right', 10.5);
-      var sets = [[f1, COL.blood], [f2, '#c4183c'], [f3, COL.uv]], pts;
+      var sets = [[f1, COL.blood], [f2, COL.blood2], [f3, COL.uv]], pts;
       for (r = 0; r < 3; r++) {
         pts = [];
         for (i = 0; i <= M; i += 2) pts.push(x0 + pw * i / M, pB - (pB - pTop - 4) * sets[r][0][i]);
@@ -885,7 +877,7 @@
         if (REDUCE) continue;
         period = lanes[l][0] * slow / 1000;      /* slowed for the eye */
         n = Math.floor(elapsed / period);
-        ctx.save(); ctx.shadowColor = lanes[l][1]; ctx.shadowBlur = 10; ctx.fillStyle = lanes[l][1];
+        ctx.save(); ctx.fillStyle = lanes[l][1];
         for (i = n; i >= 0 && (elapsed - i * period) < travel; i--) {
           age = (elapsed - i * period) / travel; x = x0 + (x1 - x0) * age;
           ctx.globalAlpha = 1 - 0.6 * age;
@@ -983,12 +975,12 @@
       ellipse(ctx, mu, P, 2, s, s, cx, cy); ctx.fillStyle = rgba(COL.uv, 0.1); ctx.fill();
       ctx.strokeStyle = rgba(COL.uv, 0.45); ctx.lineWidth = 1; ctx.stroke();
       ellipse(ctx, mu, P, 1, s, s, cx, cy); ctx.fillStyle = rgba(COL.uv, 0.16); ctx.fill();
-      ctx.save(); ctx.shadowColor = COL.uv; ctx.shadowBlur = 12; ctx.strokeStyle = COL.uv; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = COL.uv; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
       /* posterior */
       if (!anim) {
         ellipse(ctx, u.mu, u.P, 2, s, s, cx, cy); ctx.strokeStyle = rgba(COL.ichor, 0.45); ctx.lineWidth = 1; ctx.stroke();
         ellipse(ctx, u.mu, u.P, 1, s, s, cx, cy); ctx.fillStyle = rgba(COL.ichor, 0.14); ctx.fill();
-        ctx.save(); ctx.shadowColor = COL.ichor; ctx.shadowBlur = 14; ctx.strokeStyle = COL.ichor; ctx.lineWidth = 1.8; ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.strokeStyle = COL.ichor; ctx.lineWidth = 1.8; ctx.stroke(); ctx.restore();
         /* the correction K (y - H mu) */
         ctx.strokeStyle = rgba(COL.ichor, 0.9); ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.moveTo(cx + mu[0] * s, cy - mu[1] * s); ctx.lineTo(cx + u.mu[0] * s, cy - u.mu[1] * s); ctx.stroke();
@@ -997,13 +989,10 @@
       ctx.fillStyle = COL.uv; ctx.beginPath(); ctx.arc(cx + mu[0] * s, cy - mu[1] * s, 3.4, 0, TAU); ctx.fill();
       /* truth */
       var tx = cx + TRUTH[0] * s, ty = cy - TRUTH[1] * s;
-      ctx.save(); ctx.shadowColor = COL.blood; ctx.shadowBlur = 10; ctx.strokeStyle = COL.blood; ctx.lineWidth = 2;
+      ctx.save(); ctx.strokeStyle = COL.blood; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(tx - 6, ty - 6); ctx.lineTo(tx + 6, ty + 6); ctx.moveTo(tx - 6, ty + 6); ctx.lineTo(tx + 6, ty - 6); ctx.stroke(); ctx.restore();
       ctx.restore();
       label(ctx, 'true pulse', tx + 10, ty - 8, COL.blood, 'left', 11);
-      label(ctx, 'frozen model (prior)', 14, 22, COL.uv, 'left', 11.5);
-      label(ctx, 'after the update (posterior)', 14, 38, COL.ichor, 'left', 11.5);
-      label(ctx, 'what the instrument allows, ±1σ', 14, 54, COL.bone, 'left', 11.5);
       oPrior.textContent = dist(mu).toFixed(2);
       oPost.textContent = dist(u.mu).toFixed(2);
       oN.textContent = String(st.n);
@@ -1032,6 +1021,12 @@
     if ((el = $('.rlab-race'))) { api.race = new Race(el); register(api.race, el); }
     if ((el = $('.rlab-kalman'))) { api.kalman = new Kalman(el); register(api.kalman, el); }
     root.classList.add('is-live');
+    /* opening or closing a details block changes what is on screen */
+    root.addEventListener('toggle', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest('.rlab-card') : null;
+      if (card) card.classList.toggle('is-open', !!e.target.open);
+      panels.forEach(function (p) { p.dirty = true; });
+    }, true);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { panels.forEach(function (p) { p.dirty = true; }); });
     window.requestAnimationFrame(loop);
   }

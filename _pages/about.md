@@ -11,9 +11,11 @@ redirect_from:
 
 <!-- ![](./website_meme_opener.jpg) -->
 
-I am Abhimanyu Borthakur and I am deeply passionate about applying Machine Learning to the Physical Sciences. To that end, I am attending the [MS/PhD ECE program at UCLA](https://grad.ucla.edu/programs/school-of-engineering-and-applied-science/electrical-computer-engineering/) such that I can specialise in this field, beginning Fall '24 ! I am currently a Graduate Student Researcher at the [QLMC lab](https://light-matter.seas.ucla.edu/light-matter-interactions/people/) working at the intersection of ultrafast optics and machine learning ! My moonshot goal is to advance the frontier of structured light-matter interactions through novel computational methods.
+I am Abhimanyu Borthakur and I am deeply passionate about applying Machine Learning to the Physical Sciences. To that end, I am a PhD candidate in [Electrical and Computer Engineering at UCLA](https://grad.ucla.edu/programs/school-of-engineering-and-applied-science/electrical-computer-engineering/) and a Graduate Student Researcher at the [QLMC lab](https://light-matter.seas.ucla.edu/light-matter-interactions/people/), working at the intersection of ultrafast optics and machine learning. My thesis re-interprets cascaded physical processes as autoregressive directed acyclic graphs and expedites them with Transformers and generative AI, grounded in provable error bounds, to bridge the gap between simulation and experiment. My moonshot goal is to advance the frontier of structured light-matter interactions through novel computational methods.
 
-Previously, I have explored the applications of Machine Learning towards Astrophysics and Astronomy. My ability, lies not only in delivering cutting-edge and tangible research outcomes but to make those outcomes useful through the means of ML deployment.
+Previously, I have explored the applications of Machine Learning towards Astrophysics and Astronomy. My ability lies not only in delivering cutting-edge and tangible research outcomes but also in making those outcomes useful through ML deployment.
+
+The projects described below constitute my current research, and each is accompanied by a live simulation of the underlying physics.
 
 {::nomarkdown}
 {% include research-lab.html %}
